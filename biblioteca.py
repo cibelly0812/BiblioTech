@@ -25,3 +25,17 @@ def salvar_livros(livros):
 def cadastrar_livros():
     livros = carregar_livros()
 print("\n--- CADASTRO DE LIVROS ---" )
+
+título= input("Título: ").strip()
+autor= input("Autor: ").strip()
+genero= input("Gênero: ").strip()
+ano= input("Ano de publicação: ").strip()
+
+if not título or not autor or not genero or not ano:
+    print("Todos os campos são obrigatórios!")
+    return
+
+if not ano.isdigit():
+    print("Digite um ano válido!")
+    return
+
