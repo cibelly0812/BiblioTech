@@ -3,43 +3,49 @@ import os
 
 ARQUIVO = "livros.csv"
 
+
+
 def carregar_livros():
     if not os.path.exists(ARQUIVO):
         return []
 
-        with open(ARQUIVO, "r", newline="", encoding="utf-8") as arquivo:
-            leitor = csv.DictReader(arquivo)
-            return list(leitor)
+    with open(ARQUIVO, "r", newline="", encoding="utf-8") as arquivo:
+        leitor = csv.DictReader(arquivo)
+        return list(leitor)
+
+
 
 def salvar_livros(livros):
-    campos= [
+    campos = [
         "id", "título", "autor", "gênero",
         "ano", "status", "emprestado_para"
     ]
 
-    with open(ARQUIVO, "w", newlinw="", encoding="utf-8") as arquivo:
+    with open(ARQUIVO, "w", newline="", encoding="utf-8") as arquivo:
         escritor= csv.DictWriter(arquivo, fieldnames=campos)
         escritor.writeheader()
         escritor.writerows(livros)
 
+
+
 def cadastrar_livros():
     livros = carregar_livros()
-print("\n--- CADASTRO DE LIVROS ---" )
+    print("\n--- CADASTRO DE LIVROS ---" )
 
-título= input("Título: ").strip()
-autor= input("Autor: ").strip()
-genero= input("Gênero: ").strip()
-ano= input("Ano de publicação: ").strip()
+    título = input("Título: ").strip()
+    autor = input("Autor: ").strip()
+    genero = input("Gênero: ").strip()
+    ano = input("Ano de publicação: ").strip()
 
-if not título or not autor or not genero or not ano:
-    print("Todos os campos são obrigatórios!")
+    if not título or not autor or not genero or not ano:
+        print("Todos os campos são obrigatórios!")
 
-if not ano.isdigit():
-    print("Digite um ano válido!")
+    if not ano.isdigit():
+        print("Digite um ano válido!")
 
-novo_id= max([int(livro["id"]) for livro in livros], default=0) + 1
+    novo_id = max([int(livro["id"]) for livro in livros], default=0) + 1
 
-livro= {
+    livro = {
     "id": str(novo_id),
     "título": título,
     "autor": autor,
@@ -49,4 +55,49 @@ livro= {
     "emprestado_para": ""
 }
 
+    livros.append(livro)
+    salvar_livros(livros)
 
+    print("\nLivro cadastrado com sucesso!")
+
+
+
+def listar_livros():
+    livros = carregar_livros()
+
+    print("\n--- LIVROS CADASTRADOS ---")
+
+    if not livros:
+        print("Nenhum livro encontrado.") 
+        return
+
+    for livro in livros:
+        print("-" * 40)
+        print(f"ID: {livro['id']}")
+        print(f"Título: {livro['título']}")
+        print(f"Autor: {livro['autor']}")
+        print(f"Gênero: {livro['genero']}")
+        print(f"Ano: {livro['ano']}")
+        print(f"Status: {livro['status']}")
+
+
+def buscar_livro():
+    livros = carregar_livros()
+
+    pesquisa = input("Digite o título do livro: ").strip().lower()
+    encontrado = False
+
+    for livro in livros:
+        if pesquisa in livro["título"].lower():
+            print("Livro encontrado!")
+            print(f"ID: {livro['id']}")
+            print(f"Título: {livro['título']}")
+            print(f"Autor: {livro['autor']}")
+            print(f"Gênero: {livro['genero']}")
+            print(f"Disponibilidade: {livro['status']}")
+            encontrado = True
+
+    if not encontrado:
+        print("Livro não encontrado.")
+
+    
