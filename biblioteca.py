@@ -33,9 +33,20 @@ ano= input("Ano de publicação: ").strip()
 
 if not título or not autor or not genero or not ano:
     print("Todos os campos são obrigatórios!")
-    return
 
 if not ano.isdigit():
     print("Digite um ano válido!")
-    return
+
+novo_id= max([int(livro["id"]) for livro in livros], default=0) + 1
+
+livro= {
+    "id": str(novo_id),
+    "título": título,
+    "autor": autor,
+    "gênero": genero,
+    "ano": ano,
+    "status": "Disponível",
+    "emprestado_para": ""
+}
+
 
