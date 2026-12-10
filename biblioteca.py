@@ -21,3 +21,7 @@ def salvar_livros(livros):
         escritor= csv.DictWriter(arquivo, fieldnames=campos)
         escritor.writeheader()
         escritor.writerows(livros)
+
+def cadastrar_livros():
+    livros = carregar_livros()
+print("\n--- CADASTRO DE LIVROS ---" )
