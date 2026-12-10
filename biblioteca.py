@@ -100,4 +100,41 @@ def buscar_livro():
     if not encontrado:
         print("Livro não encontrado.")
 
+def editar_livro():
+    livros = carregar_livros()
+
+    id_livro = input("\nDigite o ID do livro que deseja editar: ")
+
+    for livro in livros:
+        if livro["id"] == id_livro:
+
+            print("\nDeixe vazio o campo que não deseja alterar.")
+
+            titulo = input("Novo título: ").strip()
+            autor = input("Novo autor: ").strip()
+            genero = input("Novo gênero: ").strip()
+            ano = input("Novo ano: ").strip()
+
+            if titulo:
+                livro["titulo"] = titulo
+
+            if autor:
+                livro["autor"] = autor
+
+            if genero:
+                livro["genero"] = genero
+
+            if ano:
+                if not ano.isdigit():
+                    print("Ano inválido. Alteração cancelada.")
+                    return
+
+                livro["ano"] = ano
+
+            salvar_livros(livros)
+
+            print("Cadastro atualizado com sucesso!")
+            return
+
+    print("Livro não encontrado.")
     
