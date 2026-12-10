@@ -158,3 +158,31 @@ def editar_livro():
 
     print("Livro não encontrado.")
 
+    def realizar_emprestimo():
+     livros = carregar_livros()
+
+    id_livro = input("\nDigite o ID do livro: ")
+
+    for livro in livros:
+        if livro["id"] == id_livro:
+
+            if livro["status"] == "Emprestado":
+                print("Este livro já está emprestado.")
+                return
+
+            nome = input("Nome de quem está pegando o livro: ").strip()
+
+            if not nome:
+                print("O nome é obrigatório.")
+                return
+
+            livro["status"] = "Emprestado"
+            livro["emprestado_para"] = nome
+
+            salvar_livros(livros)
+
+            print("Empréstimo realizado com sucesso!")
+            return
+
+    print("Livro não encontrado.")
+
