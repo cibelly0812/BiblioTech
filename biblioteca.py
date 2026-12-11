@@ -186,3 +186,26 @@ def editar_livro():
 
     print("Livro não encontrado.")
 
+def registrar_devolucao():
+    livros = carregar_livros()
+
+    id_livro = input("\nDigite o ID do livro: ")
+
+    for livro in livros:
+        if livro["id"] == id_livro:
+
+            if livro["status"] == "Disponível":
+                print("Este livro não está emprestado.")
+                return
+
+            livro["status"] = "Disponível"
+            livro["emprestado_para"] = ""
+
+            salvar_livros(livros)
+
+            print("Devolução registrada com sucesso!")
+            return
+
+    print("Livro não encontrado.")
+
+
