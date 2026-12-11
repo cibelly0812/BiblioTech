@@ -208,4 +208,15 @@ def registrar_devolucao():
 
     print("Livro não encontrado.")
 
+def consultar_disponibilidade():
+    livros = carregar_livros()
+
+    print("\n--- DISPONIBILIDADE DOS LIVROS ---")
+
+    if not livros:
+        print("Nenhum livro cadastrado.")
+        return
+
+    for livro in livros:
+        print(f"{livro['titulo']} - {livro['status']}")
 
