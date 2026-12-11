@@ -2,5 +2,4 @@ id,titulo,autor,genero,ano,status,emprestado_para
 1,A Bela e a Fera 2,Gabrielle,Romance,1941,Disponível,
 3,O Pequeno Principe,Antonie de Saint-Exúpery,1943,j,Disponível,
 4,O Pequeno Principe,Antoine de Saint-Exúpery,Fábula,1943,Disponível,
-5,Harry Potter e a pedra filosofal,Jk Rowling,Fantasia,1997,Disponível,
-5,O Guarani,José de Alencar,Romance,1865,Disponível,
+5,O Processo,Franz Kafka,Ficção,1925,Disponível,
