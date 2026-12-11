@@ -215,14 +215,15 @@ def registrar_devolucao():
 def consultar_disponibilidade():
     livros = carregar_livros()
 
-    nome = input("\nDigite o nome do livro: ")
+    id_livro = input("\nDigite o ID do livro: ")
 
     encontrado = False
 
     for livro in livros:
-        if nome.lower() == livro["titulo"].lower():
+        if livro["id"] == id_livro:
 
             print("\n--- CONSULTA DE DISPONIBILIDADE ---")
+            print("ID:", livro["id"])
             print("Livro:", livro["titulo"])
 
             if livro["status"] == "Disponível":
@@ -234,4 +235,4 @@ def consultar_disponibilidade():
             break
 
     if encontrado == False:
-        print("\nLivro não encontrado!")
+        print("Livro não encontrado!")
