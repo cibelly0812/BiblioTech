@@ -222,17 +222,16 @@ def consultar_disponibilidade():
     for livro in livros:
         if nome.lower() == livro["titulo"].lower():
 
-            print("\nLivro:", livro["titulo"])
-            print("Status:", livro["status"])
+            print("\n--- CONSULTA DE DISPONIBILIDADE ---")
+            print("Livro:", livro["titulo"])
 
             if livro["status"] == "Disponível":
-                print("Este livro está disponível!")
-
+                print("Disponibilidade: DISPONÍVEL")
             else:
-                print("Este livro está emprestado.")
+                print("Disponibilidade: EMPRESTADO")
 
             encontrado = True
             break
 
     if encontrado == False:
-        print("Livro não encontrado.")
+        print("\nLivro não encontrado!")
