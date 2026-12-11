@@ -28,7 +28,7 @@ def salvar_livros(livros):
 
 
 
-def cadastrar_livros():
+def cadastrar_livro():
     livros = carregar_livros()
     print("\n--- CADASTRO DE LIVROS ---" )
 
