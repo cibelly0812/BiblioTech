@@ -4,7 +4,6 @@ import os
 ARQUIVO = "livros.csv"
 
 
-
 def carregar_livros():
     if not os.path.exists(ARQUIVO):
         return []
@@ -14,84 +13,68 @@ def carregar_livros():
         return list(leitor)
 
 
-
 def salvar_livros(livros):
     campos = [
-        "id", "título", "autor", "gênero",
+        "id", "titulo", "autor", "genero",
         "ano", "status", "emprestado_para"
     ]
 
     with open(ARQUIVO, "w", newline="", encoding="utf-8") as arquivo:
-        escritor= csv.DictWriter(arquivo, fieldnames=campos)
+        escritor = csv.DictWriter(arquivo, fieldnames=campos)
         escritor.writeheader()
         escritor.writerows(livros)
 
 
-
 def cadastrar_livro():
     livros = carregar_livros()
-    print("\n--- CADASTRO DE LIVROS ---" )
 
-    título = input("Título: ").strip()
+    print("\n--- CADASTRO DE LIVRO ---")
+
+    titulo = input("Título: ").strip()
     autor = input("Autor: ").strip()
     genero = input("Gênero: ").strip()
     ano = input("Ano de publicação: ").strip()
 
-    if not título or not autor or not genero or not ano:
+    if not titulo or not autor or not genero or not ano:
         print("Todos os campos são obrigatórios!")
+        return
 
     if not ano.isdigit():
         print("Digite um ano válido!")
+        return
 
-    novo_id = max([int(livro["id"]) for livro in livros], default=0) + 1
+    novo_id = max(
+        [int(livro["id"]) for livro in livros],
+        default=0
+    ) + 1
 
     livro = {
-    "id": str(novo_id),
-    "título": título,
-    "autor": autor,
-    "gênero": genero,
-    "ano": ano,
-    "status": "Disponível",
-    "emprestado_para": ""
-}
+        "id": str(novo_id),
+        "titulo": titulo,
+        "autor": autor,
+        "genero": genero,
+        "ano": ano,
+        "status": "Disponível",
+        "emprestado_para": ""
+    }
 
     livros.append(livro)
     salvar_livros(livros)
 
-    print("\nLivro cadastrado com sucesso!")
-
-
-
-def listar_livros():
-    livros = carregar_livros()
-
-    print("\n--- LIVROS CADASTRADOS ---")
-
-    if not livros:
-        print("Nenhum livro encontrado.") 
-        return
-
-    for livro in livros:
-        print("-" * 40)
-        print(f"ID: {livro['id']}")
-        print(f"Título: {livro['título']}")
-        print(f"Autor: {livro['autor']}")
-        print(f"Gênero: {livro['genero']}")
-        print(f"Ano: {livro['ano']}")
-        print(f"Status: {livro['status']}")
+    print("Livro cadastrado com sucesso!")
 
 
 def buscar_livro():
     livros = carregar_livros()
+    pesquisa = input("\nDigite o título do livro: ").strip()
 
-    pesquisa = input("Digite o título do livro: ").strip().lower()
     encontrado = False
 
     for livro in livros:
-        if pesquisa in livro["título"].lower():
-            print("Livro encontrado!")
+        if pesquisa.lower() in livro["titulo"].lower():
+            print("\nLivro encontrado!")
             print(f"ID: {livro['id']}")
-            print(f"Título: {livro['título']}")
+            print(f"Título: {livro['titulo']}")
             print(f"Autor: {livro['autor']}")
             print(f"Gênero: {livro['genero']}")
             print(f"Disponibilidade: {livro['status']}")
@@ -103,7 +86,6 @@ def buscar_livro():
 
 def editar_livro():
     livros = carregar_livros()
-
     id_livro = input("\nDigite o ID do livro que deseja editar: ")
 
     for livro in livros:
@@ -133,25 +115,18 @@ def editar_livro():
                 livro["ano"] = ano
 
             salvar_livros(livros)
-
             print("Cadastro atualizado com sucesso!")
             return
 
     print("Livro não encontrado.")
 
+
 def excluir_livro():
     livros = carregar_livros()
-
-    print("\n--- EXCLUIR LIVRO ---")
-
-    id_livro = input("Digite o ID do livro que deseja excluir: ")
-
-    encontrado = False
+    id_livro = input("\nDigite o ID do livro que deseja excluir: ")
 
     for livro in livros:
         if livro["id"] == id_livro:
-
-            encontrado = True
 
             if livro["status"] == "Emprestado":
                 print("Não é possível excluir um livro emprestado.")
@@ -163,12 +138,11 @@ def excluir_livro():
             print("Livro excluído com sucesso!")
             return
 
-    if not encontrado:
-        print("Livro não encontrado.")
+    print("Livro não encontrado.")
+
 
 def realizar_emprestimo():
     livros = carregar_livros()
-
     id_livro = input("\nDigite o ID do livro: ")
 
     for livro in livros:
@@ -188,7 +162,6 @@ def realizar_emprestimo():
             livro["emprestado_para"] = nome
 
             salvar_livros(livros)
-
             print("Empréstimo realizado com sucesso!")
             return
 
@@ -197,7 +170,6 @@ def realizar_emprestimo():
 
 def registrar_devolucao():
     livros = carregar_livros()
-
     id_livro = input("\nDigite o ID do livro: ")
 
     for livro in livros:
@@ -211,12 +183,10 @@ def registrar_devolucao():
             livro["emprestado_para"] = ""
 
             salvar_livros(livros)
-
             print("Devolução registrada com sucesso!")
             return
 
     print("Livro não encontrado.")
-
 
 
 def consultar_disponibilidade():
@@ -229,5 +199,4 @@ def consultar_disponibilidade():
         return
 
     for livro in livros:
-        print(f"{livro['titulo']} - {livro['status']}") 
-
+        print(f"{livro['titulo']} - {livro['status']}")
