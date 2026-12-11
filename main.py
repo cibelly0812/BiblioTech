@@ -1,13 +1,4 @@
-from biblioteca import (
-    cadastrar_livro,
-    listar_livros,
-    buscar_livro,
-    editar_livro,
-    excluir_livro,
-    realizar_emprestimo,
-    registrar_devolucao,
-    consultar_disponibilidade
-)
+import biblioteca
 
 def menu_principal():
 
@@ -29,28 +20,28 @@ def menu_principal():
         opcao = input("\nEscolha uma opção: ")
             
         if opcao == "1":
-                cadastrar_livro()
+                biblioteca.cadastrar_livro()
 
         elif opcao == "2":
-                listar_livros()
+                biblioteca.listar_livros()
 
         elif opcao == "3":
-              buscar_livro()
+              biblioteca.buscar_livro()
 
         elif opcao == "4":
-              editar_livro()
+              biblioteca.editar_livro()
 
         elif opcao == "5":
-              excluir_livro()
+              biblioteca.excluir_livro()
 
         elif opcao == "6":
-              realizar_emprestimo()
+              biblioteca.realizar_emprestimo()
 
         elif opcao == "7":
-              registrar_devolucao()
+              biblioteca.registrar_devolucao()
 
         elif opcao == "8":
-              consultar_disponibilidade()
+              biblioteca.consultar_disponibilidade()
 
         elif opcao == "0":
               print("Sistema encerrado. Até mais!")
