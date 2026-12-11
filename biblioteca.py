@@ -218,5 +218,5 @@ def consultar_disponibilidade():
         return
 
     for livro in livros:
-        print(f"{livro['titulo']} - {livro['status']}")
+        print(f"{livro['titulo']} - {livro['status']}") 
 
