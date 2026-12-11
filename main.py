@@ -8,7 +8,7 @@ from biblioteca import (
     registrar_devolucao,
     consultar_disponibilidade
 )
-import biblioteca
+
 
 def menu_principal():
 
@@ -28,37 +28,38 @@ def menu_principal():
         print("0 - Sair")
 
         opcao = input("\nEscolha uma opção: ")
-            
+
         if opcao == "1":
-                biblioteca.cadastrar_livro()
+            cadastrar_livro()
 
         elif opcao == "2":
-                biblioteca.listar_livros()
+            listar_livros()
 
         elif opcao == "3":
-              biblioteca.buscar_livro()
+            buscar_livro()
 
         elif opcao == "4":
-              biblioteca.editar_livro()
+            editar_livro()
 
         elif opcao == "5":
-              biblioteca.excluir_livro()
+            excluir_livro()
 
         elif opcao == "6":
-              biblioteca.realizar_emprestimo()
+            realizar_emprestimo()
 
         elif opcao == "7":
-              biblioteca.registrar_devolucao()
+            registrar_devolucao()
 
         elif opcao == "8":
-              biblioteca.consultar_disponibilidade()
+            consultar_disponibilidade()
 
         elif opcao == "0":
-              print("Sistema encerrado. Até mais!")
-              break
+            print("\nSistema encerrado. Até mais!")
+            break
 
         else:
-              print("Opção inválida! Tente novamente.")
+            print("\nOpção inválida! Tente novamente.")
 
-        if __name__ == "__main__":
-            menu_principal()
+
+if __name__ == "__main__":
+    menu_principal()
