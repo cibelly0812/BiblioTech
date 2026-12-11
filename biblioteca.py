@@ -144,10 +144,16 @@ def editar_livro():
     def excluir_livro():
      livros = carregar_livros()
 
-    id_livro = input("\nDigite o ID do livro que deseja excluir: ")
+    print("\n--- EXCLUIR LIVRO ---")
+
+    id_livro = input("Digite o ID do livro que deseja excluir: ")
+
+    encontrado = False
 
     for livro in livros:
         if livro["id"] == id_livro:
+
+            encontrado = True
 
             if livro["status"] == "Emprestado":
                 print("Não é possível excluir um livro emprestado.")
@@ -159,8 +165,8 @@ def editar_livro():
             print("Livro excluído com sucesso!")
             return
 
-    print("Livro não encontrado.")
-
+    if not encontrado:
+        print("Livro não encontrado.")
 
 
     def realizar_emprestimo():
