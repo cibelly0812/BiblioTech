@@ -27,3 +27,37 @@ def menu_principal():
         print("0 - Sair")
 
         opcao = input("\nEscolha uma opção: ")
+            
+        if opcao == "1":
+                cadastrar_livro()
+
+        elif opcao == "2":
+                listar_livros()
+
+        elif opcao == "3":
+              buscar_livro()
+
+        elif opcao == "4":
+              editar_livro()
+
+        elif opcao == "5":
+              excluir_livro()
+
+        elif opcao == "6":
+              realizar_emprestimo()
+
+        elif opcao == "7":
+              registrar_devolucao()
+
+        elif opcao == "8":
+              consultar_disponibilidade()
+
+        elif opcao == "0":
+              print("Sistema encerrado. Até mais!")
+              break
+
+        else:
+              print("Opção inválida! Tente novamente.")
+
+        if __name__ == "__main__":
+            menu_principal()

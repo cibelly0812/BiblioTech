@@ -100,6 +100,7 @@ def buscar_livro():
     if not encontrado:
         print("Livro não encontrado.")
 
+
 def editar_livro():
     livros = carregar_livros()
 
@@ -138,6 +139,8 @@ def editar_livro():
 
     print("Livro não encontrado.")
 
+
+
     def excluir_livro():
      livros = carregar_livros()
 
@@ -157,6 +160,8 @@ def editar_livro():
             return
 
     print("Livro não encontrado.")
+
+
 
     def realizar_emprestimo():
      livros = carregar_livros()
@@ -186,6 +191,8 @@ def editar_livro():
 
     print("Livro não encontrado.")
 
+
+
 def registrar_devolucao():
     livros = carregar_livros()
 
@@ -207,6 +214,8 @@ def registrar_devolucao():
             return
 
     print("Livro não encontrado.")
+
+
 
 def consultar_disponibilidade():
     livros = carregar_livros()
