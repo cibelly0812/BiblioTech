@@ -217,30 +217,17 @@ def consultar_disponibilidade():
 
     print("\n--- CONSULTAR DISPONIBILIDADE ---")
 
-    if len(livros) == 0:
-        print("Nenhum livro cadastrado!")
-        return
-
     id_livro = input("Digite o ID do livro: ")
 
     encontrado = False
 
     for livro in livros:
         if livro["id"] == id_livro:
-            print("\nLivro encontrado!")
-            print("ID:", livro["id"])
-            print("Título:", livro["titulo"])
-            print("Status:", livro["status"])
-
-            if livro["status"] == "Disponível":
-                print("O livro está DISPONÍVEL!")
-            else:
-                print("O livro está EMPRESTADO!")
+            print("\nLivro:", livro["titulo"])
+            print("Disponibilidade:", livro["status"])
 
             encontrado = True
             break
 
     if encontrado == False:
-        print("Livro não encontrado!")
-
-    print("\nConsulta finalizada!")
+        print("\nLivro não encontrado!")

@@ -46,7 +46,8 @@ def menu_principal():
             registrar_devolucao()
 
         elif opcao == "7":
-            consultar_disponibilidade()
+         consultar_disponibilidade()
+         input("\nPressione ENTER para voltar ao menu...")
 
         elif opcao == "0":
             print("\nSistema encerrado. Até mais!")
