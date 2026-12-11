@@ -80,25 +80,28 @@ def cadastrar_livro():
 def buscar_livro():
     livros = carregar_livros()
 
-    pesquisa = input("\nDigite o título do livro: ")
+    print("\n--- PESQUISAR LIVRO ---")
+
+    titulo = input("Digite o título do livro: ")
 
     encontrado = False
 
     for livro in livros:
-        if pesquisa.lower() in livro["titulo"].lower():
-            print("\nLivro encontrado!")
+        if titulo.lower() in livro["titulo"].lower():
+
+            print("\n--- LIVRO ENCONTRADO ---")
             print("ID:", livro["id"])
             print("Título:", livro["titulo"])
             print("Autor:", livro["autor"])
             print("Gênero:", livro["genero"])
             print("Ano:", livro["ano"])
             print("Status:", livro["status"])
+            print("Emprestado para:", livro["emprestado_para"])
 
             encontrado = True
 
     if encontrado == False:
-        print("Livro não encontrado.")
-
+        print("\nLivro não encontrado!")
 
 def editar_livro():
     livros = carregar_livros()

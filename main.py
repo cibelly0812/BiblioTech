@@ -31,7 +31,8 @@ def menu_principal():
             cadastrar_livro()
 
         elif opcao == "2":
-            buscar_livro()
+         buscar_livro()
+         input("\nPressione ENTER para voltar ao menu...")
 
         elif opcao == "3":
             editar_livro()
