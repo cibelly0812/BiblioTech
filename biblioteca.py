@@ -139,10 +139,8 @@ def editar_livro():
 
     print("Livro não encontrado.")
 
-
-
-    def excluir_livro():
-     livros = carregar_livros()
+def excluir_livro():
+    livros = carregar_livros()
 
     print("\n--- EXCLUIR LIVRO ---")
 
@@ -168,9 +166,8 @@ def editar_livro():
     if not encontrado:
         print("Livro não encontrado.")
 
-
-    def realizar_emprestimo():
-     livros = carregar_livros()
+def realizar_emprestimo():
+    livros = carregar_livros()
 
     id_livro = input("\nDigite o ID do livro: ")
 
@@ -196,7 +193,6 @@ def editar_livro():
             return
 
     print("Livro não encontrado.")
-
 
 
 def registrar_devolucao():
