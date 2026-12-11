@@ -1,6 +1,6 @@
 from biblioteca import (
-    buscar_livro,
     cadastrar_livro,
+    buscar_livro,
     editar_livro,
     excluir_livro,
     realizar_emprestimo,
@@ -17,13 +17,12 @@ def menu_principal():
         print("=" * 40)
 
         print("1 - Cadastrar livro")
-        print("2 - Listar livros")
-        print("3 - Pesquisar livro")
-        print("4 - Editar livro")
-        print("5 - Excluir livro")
-        print("6 - Realizar empréstimo")
-        print("7 - Registrar devolução")
-        print("8 - Consultar disponibilidade")
+        print("2 - Pesquisar livro")
+        print("3 - Editar livro")
+        print("4 - Excluir livro")
+        print("5 - Realizar empréstimo")
+        print("6 - Registrar devolução")
+        print("7 - Consultar disponibilidade")
         print("0 - Sair")
 
         opcao = input("\nEscolha uma opção: ")
@@ -32,24 +31,21 @@ def menu_principal():
             cadastrar_livro()
 
         elif opcao == "2":
-            listar_livros()
-
-        elif opcao == "3":
             buscar_livro()
 
-        elif opcao == "4":
+        elif opcao == "3":
             editar_livro()
 
-        elif opcao == "5":
+        elif opcao == "4":
             excluir_livro()
 
-        elif opcao == "6":
+        elif opcao == "5":
             realizar_emprestimo()
 
-        elif opcao == "7":
+        elif opcao == "6":
             registrar_devolucao()
 
-        elif opcao == "8":
+        elif opcao == "7":
             consultar_disponibilidade()
 
         elif opcao == "0":
